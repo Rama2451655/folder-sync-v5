@@ -1,0 +1,16 @@
+{
+  "client_id": "8fbd7beb-945c-4e8b-b7b8-c83c950f890d",
+  "authorization_user_agent": "DEFAULT",
+  "redirect_uri": "msauth://com.trio.foldersynclite/REPLACE_WITH_YOUR_SIGNATURE_HASH",
+  "account_mode": "SINGLE",
+  "authorities": [
+    {
+      "type": "AAD",
+      "audience": {
+        "type": "AzureADMyOrg",
+        "tenant_id": "64399442-0117-4b7a-bf35-aa468eb0b5bf"
+      },
+      "default": true
+    }
+  ]
+}

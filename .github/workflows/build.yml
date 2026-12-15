@@ -23,13 +23,22 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # ubuntu-latest already ships with the Android SDK (ANDROID_HOME is set),
+      # so the separate android-actions/setup-android step is not needed.
+      # It was failing because sdkmanager no longer provides the legacy
+      # 'tools' package. We only make sure licenses are accepted so Gradle
+      # can auto-download platform 34 / build-tools if they are missing.
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       # This project has no gradlew wrapper jar committed, so Gradle itself
       # is installed and run directly instead of via ./gradlew.
+      # Pinned because AGP 8.5.2 is not compatible with the newest Gradle
+      # that may be preinstalled on the runner.
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
